@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clube do Bigode — Barbearia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .quick-confirm-box {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-confirm-box.active {
+      display: flex;
+    }
+
+    .quick-service-select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #d4cfc7;
+      background-color: #ffffff;
+      color: #1f1d1a;
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+
+    .btn-quick-confirm {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      background-color: #9b4b39;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-quick-confirm:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <!-- Cabeçalho -->
+    <header class="navbar">
+      <div class="brand">
+        <a href="index.html" class="brand-name">Clube do Bigode</a>
+        <span class="brand-subtitle">BARBEARIA</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#servicos" class="active">Serviços</a>
+        <a href="#barbearia">A barbearia</a>
+        <a href="#onde-estamos">Onde estamos</a>
+        <a href="pages/meus-agendamentos.html">Meus agendamentos</a>
+      </nav>
+
+      <a href="pages/modais.html" class="btn-dark" id="btn-auth-toggle">Entrar</a>
+    </header>
+
+    <!-- Barra de Horários Disponíveis -->
+    <section class="schedule-bar">
+      <div class="schedule-info">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <strong>Horários disponíveis</strong>
+          <span id="texto-data-ativa">Quinta-feira, 17 de dezembro</span>
+        </div>
+      </div>
+
+      <div class="date-selector" id="date-selector">
+        <button type="button" class="date-card active" data-day="17" data-month="Dezembro" data-date-key="17 dez. 2026" data-full-date="Quinta-feira, 17 de dezembro">
+          <small>QUI</small>
+          <span>17 dez</span>
+        </button>
+        <button type="button" class="date-card" data-day="18" data-month="Dezembro" data-date-key="18 dez. 2026" data-full-date="Sexta-feira, 18 de dezembro">
+          <small>SEX</small>
+          <span>18 dez</span>
+        </button>
+        <button type="button" class="date-card" data-day="19" data-month="Dezembro" data-date-key="19 dez. 2026" data-full-date="Sábado, 19 de dezembro">
+          <small>SÁB</small>
+          <span>19 dez</span>
+        </button>
+      </div>
+
+      <div class="next-times">
+        <span class="times-label">Próximos horários</span>
+        <div class="time-pills" id="time-pills"></div>
+      </div>
+
+      <div class="quick-confirm-box" id="quick-confirm-box">
+        <select id="quick-service-select" class="quick-service-select" aria-label="Escolha o serviço">
+          <option value="Corte de cabelo|R$ 30|45 min">Corte de cabelo — R$ 30</option>
+          <option value="Barba e cuidado|R$ 25|30 min">Barba e cuidado — R$ 25</option>
+          <option value="Corte + barba|R$ 50|1h 15 min">Corte + barba — R$ 50</option>
+        </select>
+        <button type="button" class="btn-quick-confirm" id="btn-quick-confirm">Confirmar agendamento</button>
+      </div>
+
+      <a href="pages/agenda-meses.html" class="full-schedule-link">
+        Ver agenda completa <span>&rarr;</span>
+      </a>
+    </section>
+
+    <!-- Conteúdo Principal: Serviços + Barra Lateral -->
+    <main class="main-grid">
+      <!-- Coluna Esquerda: Serviços -->
+      <div class="services-area" id="servicos">
+        <div class="section-header">
+          <h2>Escolha seu serviço</h2>
+          <p>O cuidado está nos detalhes. O próximo passo é seu.</p>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 1 -->
+          <article class="service-card" data-service="Corte de cabelo" data-price="R$ 30">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80" alt="Corte de cabelo">
+            </div>
+            <div class="card-body">
+              <h3>Corte de cabelo</h3>
+              <p class="card-desc">Um corte que combina com você. Do clássico ao contemporâneo.</p>
+              <div class="duration">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>45 min</span>
+              </div>
+              <div class="card-footer">
+                <span class="price">R$ 30</span>
+                <button type="button" class="btn-select">Selecionar &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="service-card" data-service="Barba e cuidado" data-price="R$ 25">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80" alt="Barba e cuidado">
+            </div>
+            <div class="card-body">
+              <h3>Barba e cuidado</h3>
+              <p class="card-desc">Contorno preciso, toalha quente e um tempo para desacelerar.</p>
+              <div class="duration">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>30 min</span>
+              </div>
+              <div class="card-footer">
+                <span class="price">R$ 25</span>
+                <button type="button" class="btn-select">Selecionar &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="service-card" data-service="Corte + barba" data-price="R$ 50">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Corte + barba">
+            </div>
+            <div class="card-body">
+              <h3>Corte + barba</h3>
+              <p class="card-desc">A experiência completa. Seu visual renovado, sem pressa.</p>
+              <div class="duration">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>1h 15 min</span>
+              </div>
+              <div class="card-footer">
+                <span class="price">R$ 50</span>
+                <button type="button" class="btn-select">Selecionar &rarr;</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bottom-action">
+          <a href="pages/meus-agendamentos.html" class="btn-dark-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Meus agendamentos
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Sobre a Ofício -->
+      <aside class="sidebar-area" id="barbearia">
+        <div class="sidebar-top-label">SOBRE A OFÍCIO</div>
+        <div class="about-card">
+          <h2>Boa conversa.<br>Corte bem-feito.</h2>
+          <p class="about-intro">Um espaço para se sentir à vontade e sair na sua melhor versão.</p>
+
+          <div class="info-list" id="onde-estamos">
+            <div class="info-item">
+              <span class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9B4B39" stroke-width="1.8">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div>
+                <strong>Venha nos visitar</strong>
+                <p>Rua Augusta, 1500 · Consolação<br>São Paulo, SP</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9B4B39" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <div>
+                <strong>De terça a sábado</strong>
+                <p>09h às 19h</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contato" class="contact-link" id="link-contato">
+            <span class="contact-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              Fale com a gente
+            </span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/fluxo.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
