@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conta — Clube do Bigode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/modais.css">
+</head>
+<body>
+  <div class="auth-center-stage">
+    <section class="modal-card auth-center-card" id="painel-conta">
+      <div class="auth-top-bar">
+        <button type="button" class="link-muted" id="btn-voltar-anterior">&larr; Voltar à página anterior</button>
+      </div>
+
+      <span class="eyebrow">CLUBE DO BIGODE</span>
+      <h2 class="modal-title" id="titulo-painel-conta">Criar conta</h2>
+      <p class="modal-desc" id="subtitulo-painel-conta">
+        Preencha nome, telefone e e-mail para criar sua conta e agendar seus horários.
+      </p>
+
+      <div id="sessao-ativa-box" style="display: none; margin-bottom: 16px;">
+        <div class="summary-box">
+          <div class="summary-top">
+            <span class="summary-label" id="badge-perfil-conta">CONTA ATIVA</span>
+            <strong class="summary-price" id="status-admin-conta">Cliente</strong>
+          </div>
+          <div class="summary-service" id="nome-usuario-logado">Usuário</div>
+          <div class="summary-meta" id="detalhes-usuario-logado">telefone &middot; email</div>
+        </div>
+
+        <div class="modal-actions-end" style="justify-content: space-between;">
+          <a href="../index.html" class="btn-secondary-outline" style="text-decoration: none;">Ir para a página inicial</a>
+          <button type="button" class="btn-terracotta" id="btn-deslogar">Deslogar</button>
+        </div>
+      </div>
+
+      <form id="form-conta" class="auth-form">
+        <div id="grupo-cadastro" class="auth-fields-group">
+          <label class="auth-field">
+            <span>Nome completo</span>
+            <input type="text" id="conta-nome" class="auth-input" required placeholder="Seu nome completo">
+          </label>
+
+          <label class="auth-field">
+            <span>Telefone</span>
+            <input type="tel" id="conta-telefone" class="auth-input" required placeholder="(00) 00000-0000">
+          </label>
+        </div>
+
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="conta-email" class="auth-input" required placeholder="voce@exemplo.com">
+        </label>
+
+        <label class="auth-field">
+          <span>Senha</span>
+          <input type="password" id="conta-senha" class="auth-input" required minlength="6" placeholder="Mínimo 6 caracteres">
+        </label>
+
+        <p id="conta-mensagem" class="auth-feedback"></p>
+
+        <button type="submit" class="btn-terracotta auth-submit-btn" id="btn-enviar-conta">
+          Criar conta
+        </button>
+
+        <div class="auth-footer-links">
+          <button type="button" class="link-muted" id="btn-trocar-modo">Já tenho conta — Entrar</button>
+          <button type="button" class="link-muted" id="btn-sair-cadastro">Voltar</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/fluxo.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/modais.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conta do Cliente — Clube do Bigode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/modais.css">
+</head>
+<body>
+  <div class="modals-showcase">
+    <section class="modal-card" style="max-width: 480px; width: 100%;">
+      <span class="eyebrow">CONTA DO CLIENTE</span>
+      <h2 class="modal-title" id="titulo-form-conta">Crie sua conta para agendar</h2>
+      <p class="modal-desc">Informe nome, telefone e e-mail para vincular seu agendamento à sua conta.</p>
+
+      <div class="summary-box" style="margin-bottom: 18px;">
+        <div class="summary-top">
+          <span class="summary-label">AGENDAMENTO ESCOLHIDO</span>
+          <strong class="summary-price" id="rascunho-valor">R$ 30,00</strong>
+        </div>
+        <div class="summary-service" id="rascunho-servico">Corte de cabelo</div>
+        <div class="summary-meta" id="rascunho-data-hora">15 dez. 2026 &middot; 09:00</div>
+      </div>
+
+      <form id="form-conta-agendamento" style="display: flex; flex-direction: column; gap: 12px;">
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem;">
+          <span>Nome completo *</span>
+          <input type="text" id="input-nome" required placeholder="Seu nome" style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+        </label>
+
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem;">
+          <span>Telefone *</span>
+          <input type="tel" id="input-telefone" required placeholder="(00) 00000-0000" style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+        </label>
+
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem;">
+          <span>E-mail *</span>
+          <input type="email" id="input-email" required placeholder="voce@exemplo.com" style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+        </label>
+
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem;">
+          <span>Senha *</span>
+          <input type="password" id="input-senha" required minlength="6" placeholder="Mínimo 6 caracteres" style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+        </label>
+
+        <p id="msg-erro-conta" style="font-size: 0.82rem; color: #9B4B39; min-height: 18px;"></p>
+
+        <div class="modal-actions-end" style="margin-top: 8px;">
+          <button type="button" class="btn-secondary-outline" id="btn-alternar-modo">Já tenho conta</button>
+          <button type="submit" class="btn-dark" id="btn-submit-conta">Criar conta e agendar</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/fluxo.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/conta-agendamento.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horários de 15 de dezembro — Clube do Bigode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/agenda-dia.css">
+</head>
+<body>
+  <div class="page-full">
+    <main class="day-schedule-card">
+      <div class="top-bar">
+        <div>
+          <span class="eyebrow">AGENDA COMPLETA</span>
+          <h2 class="month-label" id="label-mes-ano">Dezembro, 2026</h2>
+        </div>
+
+        <div class="segmented-control">
+          <button type="button" class="seg-btn active" id="btn-dias">Dias</button>
+          <button type="button" class="seg-btn" id="btn-meses">Meses</button>
+        </div>
+
+        <a href="agenda-mensal.html" class="back-link" id="link-voltar-calendario">&lsaquo; Voltar ao calendário</a>
+      </div>
+
+      <hr class="divider">
+
+      <div class="day-heading-block">
+        <h1 class="day-title" id="titulo-dia">Terça-feira, 15 de dezembro</h1>
+        <p class="day-summary" id="resumo-vagas">Disponíveis: <strong>4</strong> &middot; Ocupados: 4</p>
+      </div>
+
+      <div class="admin-control-bar" id="admin-control-bar">
+        <div class="admin-control-top">
+          <div class="admin-control-group">
+            <span class="admin-control-label">Admin — Bloquear ou abrir:</span>
+            <select id="admin-escopo-select" class="admin-select" aria-label="Escopo do bloqueio">
+              <option value="horario">Horário(s) específico(s)</option>
+              <option value="dia">Dia inteiro</option>
+              <option value="mes">Mês inteiro</option>
+            </select>
+            <span class="admin-selection-info" id="admin-selecao-resumo">
+              Clique em um ou mais horários abaixo para selecionar
+            </span>
+          </div>
+
+          <div class="admin-control-group">
+            <button type="button" class="btn-admin-clear" id="btn-admin-limpar-selecao">Limpar seleção</button>
+            <button type="button" class="btn-admin-block" id="btn-admin-bloquear">Bloquear</button>
+            <button type="button" class="btn-admin-open" id="btn-admin-abrir">Abrir</button>
+          </div>
+        </div>
+        <div class="admin-status-msg" id="admin-status-msg" aria-live="polite"></div>
+      </div>
+
+      <div class="service-picker-bar">
+        <label for="seletor-corte-dia" class="service-picker-label">Escolha qual corte ou serviço você quer:</label>
+        <select id="seletor-corte-dia" class="service-picker-select">
+          <option value="Corte de cabelo|R$ 30">Corte de cabelo — R$ 30</option>
+          <option value="Barba e cuidado|R$ 25">Barba e cuidado — R$ 25</option>
+          <option value="Corte + barba|R$ 50">Corte + barba — R$ 50</option>
+        </select>
+      </div>
+
+      <div class="slots-grid" id="slots-grid">
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">09:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge available">Disponível</span>
+          </div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">14:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge occupied">Ocupado</span>
+          </div>
+        </div>
+
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">10:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge occupied">Ocupado</span>
+          </div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">15:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge available">Disponível</span>
+          </div>
+        </div>
+
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">11:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge available">Disponível</span>
+          </div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">16:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge occupied">Ocupado</span>
+          </div>
+        </div>
+
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">12:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge occupied">Ocupado</span>
+          </div>
+        </div>
+        <div class="slot-row">
+          <div class="slot-main-info">
+            <span class="slot-time">17:00</span>
+          </div>
+          <div class="slot-actions">
+            <span class="badge available">Disponível</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="bottom-bar">
+        <span class="note">Escolha o corte acima e clique em um horário disponível para confirmar o agendamento.</span>
+        <button type="button" class="btn-dark admin-only" id="btn-gerenciar-disp">Gerenciar disponibilidade</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/fluxo.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/agenda-dia.js"></script>
+</body>
+</html>

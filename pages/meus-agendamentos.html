@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Agendamentos — Clube do Bigode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/meus-agendamentos.css">
+</head>
+<body>
+  <div class="page-full">
+    <header class="navbar">
+      <div class="brand">
+        <a href="../index.html" class="brand-name">Clube do Bigode</a>
+        <span class="brand-subtitle">BARBEARIA</span>
+      </div>
+      <nav class="nav-links">
+        <a href="../index.html#servicos">Serviços</a>
+        <a href="meus-agendamentos.html" class="active">Meus agendamentos</a>
+      </nav>
+      <a href="#sair" class="btn-dark" id="btn-sair">Sair</a>
+    </header>
+
+    <section class="account-header">
+      <span class="eyebrow">MINHA CONTA</span>
+      <h1 class="page-title">Meus agendamentos</h1>
+      <p class="page-subtitle">Confira os detalhes dos seus próximos horários.</p>
+    </section>
+
+    <section class="list-header">
+      <h2>Próximos horários</h2>
+      <span class="sample-pill" id="badge-tipo-dados">Dados de exemplo</span>
+    </section>
+
+    <div class="table-responsive">
+      <table class="appointments-table">
+        <thead>
+          <tr>
+            <th>Nome do corte</th>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Valor</th>
+            <th class="col-actions">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-agendamentos">
+          <tr data-exemplo="true">
+            <td class="service-name">Corte de cabelo</td>
+            <td>28 nov. 2026</td>
+            <td>10:00</td>
+            <td>R$ 30,00</td>
+            <td class="col-actions">
+              <button type="button" class="btn-reschedule">Remarcar</button>
+              <button type="button" class="btn-cancel-text">Cancelar</button>
+            </td>
+          </tr>
+          <tr data-exemplo="true">
+            <td class="service-name">Corte + barba</td>
+            <td>12 dez. 2026</td>
+            <td>15:30</td>
+            <td>R$ 50,00</td>
+            <td class="col-actions">
+              <button type="button" class="btn-reschedule">Remarcar</button>
+              <button type="button" class="btn-cancel-text">Cancelar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/fluxo.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/meus-agendamentos.js"></script>
+</body>
+</html>

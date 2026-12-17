@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Mensal — Clube do Bigode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/agenda-mensal.css">
+</head>
+<body>
+  <div class="page-full">
+    <header class="navbar">
+      <div class="brand">
+        <a href="../index.html" class="brand-name">Clube do Bigode</a>
+        <span class="brand-subtitle">BARBEARIA</span>
+      </div>
+      <nav class="nav-links">
+        <a href="../index.html">Serviços</a>
+        <a href="../index.html#barbearia">A barbearia</a>
+        <a href="../index.html#onde-estamos">Onde estamos</a>
+        <a href="meus-agendamentos.html" class="active">Meus agendamentos</a>
+      </nav>
+      <a href="modais.html" class="btn-dark" id="btn-auth-toggle">Entrar</a>
+    </header>
+
+    <section class="intro-block">
+      <h1 class="page-title">Agenda mensal</h1>
+      <p class="page-subtitle">O cuidado está nos detalhes. O próximo passo é seu.</p>
+    </section>
+
+    <main class="calendar-panel">
+      <div class="calendar-top">
+        <div>
+          <span class="eyebrow">AGENDA COMPLETA</span>
+          <h2 class="month-heading" id="titulo-mes">Dezembro, 2026</h2>
+        </div>
+
+        <div class="segmented-control">
+          <button type="button" class="seg-btn active" id="btn-dias">Dias</button>
+          <button type="button" class="seg-btn" id="btn-meses">Meses</button>
+        </div>
+
+        <span class="calendar-hint">Escolha um dia para consultar os horários</span>
+      </div>
+
+      <div class="calendar-grid-wrap">
+        <div class="calendar-grid">
+          <div class="day-header">DOM</div>
+          <div class="day-header">SEG</div>
+          <div class="day-header">TER</div>
+          <div class="day-header">QUA</div>
+          <div class="day-header">QUI</div>
+          <div class="day-header">SEX</div>
+          <div class="day-header">SÁB</div>
+
+          <!-- Dias fora do mês -->
+          <div class="day-cell muted"><span class="day-num">29</span></div>
+          <div class="day-cell muted"><span class="day-num">30</span></div>
+
+          <!-- Dias do mês -->
+          <div class="day-cell"><span class="day-num">1</span><span class="slot-info available"><i class="dot"></i> 4 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">2</span><span class="slot-info available"><i class="dot"></i> 3 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">3</span><span class="slot-info available"><i class="dot"></i> 5 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">4</span><span class="slot-info available"><i class="dot"></i> 2 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">5</span><span class="slot-info available"><i class="dot"></i> 1 horário livre</span></div>
+
+          <div class="day-cell"><span class="day-num">6</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell"><span class="day-num">7</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell"><span class="day-num">8</span><span class="slot-info available"><i class="dot"></i> 3 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">9</span><span class="slot-info available"><i class="dot"></i> 4 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">10</span><span class="slot-info available"><i class="dot"></i> 2 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">11</span><span class="slot-info available"><i class="dot"></i> 5 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">12</span><span class="slot-info available"><i class="dot"></i> 1 horário livre</span></div>
+
+          <div class="day-cell"><span class="day-num">13</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell"><span class="day-num">14</span><span class="slot-info available"><i class="dot"></i> 2 horários livres</span></div>
+          <div class="day-cell selected"><span class="day-num">15</span><span class="slot-info selected-text">Livres: 4</span></div>
+          <div class="day-cell"><span class="day-num">16</span><span class="slot-info available"><i class="dot"></i> 3 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">17</span><span class="slot-info available"><i class="dot"></i> 5 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">18</span><span class="slot-info available"><i class="dot"></i> 2 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">19</span><span class="slot-info available"><i class="dot"></i> 1 horário livre</span></div>
+
+          <div class="day-cell"><span class="day-num">20</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell"><span class="day-num">21</span><span class="slot-info available"><i class="dot"></i> 4 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">22</span><span class="slot-info available"><i class="dot"></i> 3 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">23</span><span class="slot-info available"><i class="dot"></i> 2 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">24</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell"><span class="day-num">25</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell"><span class="day-num">26</span><span class="slot-info available"><i class="dot"></i> 1 horário livre</span></div>
+
+          <div class="day-cell"><span class="day-num">27</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell"><span class="day-num">28</span><span class="slot-info available"><i class="dot"></i> 4 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">29</span><span class="slot-info available"><i class="dot"></i> 3 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">30</span><span class="slot-info available"><i class="dot"></i> 2 horários livres</span></div>
+          <div class="day-cell"><span class="day-num">31</span><span class="slot-info none">Sem vagas</span></div>
+          <div class="day-cell muted"><span class="day-num">1</span></div>
+          <div class="day-cell muted"><span class="day-num">2</span></div>
+        </div>
+      </div>
+
+      <div class="calendar-footer">
+        <div class="legend">
+          <span><i class="legend-dot green"></i> Com horários livres</span>
+          <span><i class="legend-dot gray"></i> Sem vagas</span>
+        </div>
+        <span class="disclaimer">Disponibilidade ilustrativa</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/fluxo.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/agenda-mensal.js"></script>
+</body>
+</html>

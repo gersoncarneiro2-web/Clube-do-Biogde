@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda por Meses 2026 — Clube do Bigode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/agenda-meses.css">
+</head>
+<body>
+  <div class="page-full">
+    <main class="months-panel">
+      <div class="top-bar">
+        <div>
+          <span class="eyebrow">AGENDA COMPLETA</span>
+          <h1 class="year-heading">2026</h1>
+        </div>
+
+        <div class="segmented-control">
+          <button type="button" class="seg-btn" id="btn-dias">Dias</button>
+          <button type="button" class="seg-btn active" id="btn-meses">Meses</button>
+        </div>
+
+        <span class="hint">Escolha um mês para ver o calendário</span>
+      </div>
+
+      <hr class="divider">
+
+      <div class="months-grid">
+        <button type="button" class="month-card" data-mes="Janeiro"><span class="m-num">01</span><span class="m-name">Janeiro</span></button>
+        <button type="button" class="month-card" data-mes="Fevereiro"><span class="m-num">02</span><span class="m-name">Fevereiro</span></button>
+        <button type="button" class="month-card" data-mes="Março"><span class="m-num">03</span><span class="m-name">Março</span></button>
+        <button type="button" class="month-card" data-mes="Abril"><span class="m-num">04</span><span class="m-name">Abril</span></button>
+
+        <button type="button" class="month-card" data-mes="Maio"><span class="m-num">05</span><span class="m-name">Maio</span></button>
+        <button type="button" class="month-card" data-mes="Junho"><span class="m-num">06</span><span class="m-name">Junho</span></button>
+        <button type="button" class="month-card" data-mes="Julho"><span class="m-num">07</span><span class="m-name">Julho</span></button>
+        <button type="button" class="month-card" data-mes="Agosto"><span class="m-num">08</span><span class="m-name">Agosto</span></button>
+
+        <button type="button" class="month-card" data-mes="Setembro"><span class="m-num">09</span><span class="m-name">Setembro</span></button>
+        <button type="button" class="month-card" data-mes="Outubro"><span class="m-num">10</span><span class="m-name">Outubro</span></button>
+        <button type="button" class="month-card" data-mes="Novembro"><span class="m-num">11</span><span class="m-name">Novembro</span></button>
+        <button type="button" class="month-card" data-mes="Dezembro"><span class="m-num">12</span><span class="m-name">Dezembro</span></button>
+      </div>
+
+      <hr class="divider">
+
+      <div class="bottom-bar">
+        <span class="note">12 meses de janeiro a dezembro</span>
+        <button type="button" class="btn-dark" id="btn-gerenciar">Gerenciar disponibilidade</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/agenda-meses.js"></script>
+  <script src="../js/fluxo.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+.account-header {
+  margin-bottom: 34px;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.list-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.8vw, 1.65rem);
+  font-weight: 500;
+}
+
+.sample-pill {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.appointments-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.appointments-table th {
+  background-color: var(--bg-surface-soft);
+  text-align: left;
+  padding: 13px 22px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.appointments-table td {
+  padding: 18px 22px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.appointments-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.service-name {
+  font-weight: 500;
+}
+
+.col-actions {
+  text-align: right;
+}
+
+.btn-reschedule {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: 12px;
+}
+
+.btn-cancel-text {
+  background: transparent;
+  border: none;
+  color: var(--accent-terracotta);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-cancel-text:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

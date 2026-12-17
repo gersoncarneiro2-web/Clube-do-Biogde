@@ -1,0 +1,199 @@
+:root {
+  --bg-page: #F6F4EF;
+  --bg-surface: #EBE8E0;
+  --bg-surface-soft: #F1EFE9;
+  --bg-white: #FFFFFF;
+  --text-primary: #262925;
+  --text-secondary: #75756E;
+  --accent-terracotta: #9B4B39;
+  --accent-terracotta-bg: #F6EAE6;
+  --status-available-bg: #E6EFE6;
+  --status-available-text: #2F5D34;
+  --status-occupied-bg: #EAEAE4;
+  --status-occupied-text: #6E6E66;
+  --dark-olive: #2A2E28;
+  --dark-olive-hover: #1E211D;
+  --border-subtle: #E2DFD7;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.page-full {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(20px, 2.5vw, 36px) clamp(16px, 3.5vw, 56px) 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabeçalho */
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 40px);
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  padding-bottom: 6px;
+  transition: color 0.2s;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+  color: var(--accent-terracotta);
+  font-weight: 500;
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent-terracotta);
+}
+
+.btn-dark {
+  background-color: var(--dark-olive);
+  color: var(--bg-white);
+  border: none;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 11px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-dark:hover {
+  background-color: var(--dark-olive-hover);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-terracotta);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+}
+
+/* Segmented control Dias / Meses */
+.segmented-control {
+  display: inline-flex;
+  background-color: var(--bg-surface);
+  padding: 4px;
+  border-radius: 8px;
+  gap: 4px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 20px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.seg-btn.active {
+  background-color: var(--bg-white);
+  color: var(--accent-terracotta);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
